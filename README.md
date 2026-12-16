@@ -59,8 +59,6 @@ Built with [Alchemy](https://alchemy.run/) and [Effect](https://effect.website/)
 
 Production deploys manage the `timmoc.dev` custom WAF rule in [`infra/waf.ts`](./infra/waf.ts) via [`alchemy.run.ts`](./alchemy.run.ts). Anything other than `GET`/`HEAD` to `/`, `/unique`, `/robots.txt`, or `/cdn-cgi/*` gets a Managed Challenge. Add any new routes to `infra/waf.ts` before deploying, and keep custom WAF rules in code since deploys own the full custom-firewall phase. This WAF rule only applies to `timmoc.dev`, not `workers.dev` or preview URLs.
 
-Notes from building the initial `/unique` feature with an AI coding assistant are in [AI_DEVELOPMENT.md](./AI_DEVELOPMENT.md).
-
 ## 🫶 Contributing
 
 Want to see your commit message added to the list? Submit a PR with your commit message added to the [quotes.ts](https://github.dev/claughinghouse/timmoc/blob/main/src/quotes.ts) file. If you want to add a new feature, please open an issue first.
