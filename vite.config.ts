@@ -10,7 +10,10 @@ export default defineConfig({
       miniflare: {
         compatibilityDate: "2026-10-09",
         compatibilityFlags: ["nodejs_compat"],
-        durableObjects: { HISTORY: { className: "HistoryFixture", useSQLite: true } },
+        durableObjects: {
+          HISTORY: { className: "HistoryFixture", useSQLite: true },
+          QUOTA: { className: "QuotaFixture", useSQLite: true },
+        },
       },
     }),
   ],

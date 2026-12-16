@@ -7,7 +7,7 @@ export const wafRules = [
     description: "Drop Internet Background Radiation",
     action: "managed_challenge",
     enabled: true,
-    // Keep robots.txt and common discovery paths outside the challenge.
+    // Keep robots.txt outside the challenge.
     expression: `(lower(http.host) eq "timmoc.dev" and (
   not http.request.method in {"GET" "HEAD"}
   or (

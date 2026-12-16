@@ -11,12 +11,5 @@
   "dependencyDashboardTitle": "Renovate Dashboard 🤖",
   "suppressNotifications": ["prIgnoreNotification"],
   "rebaseWhen": "conflicted",
-  "commitBodyTable": true,
-  "packageRules": [
-    {
-      "matchUpdateTypes": ["minor"],
-      "automerge": true
-    }
-  ],
-  "platformAutomerge": true
+  "commitBodyTable": true
 }
