@@ -10,11 +10,44 @@ permissions:
   contents: read
 
 jobs:
+  sync-lockfile:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'renovate/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.sync.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ secrets.LOCKFILE_TOKEN || github.token }}
+      - uses: jdx/aube-action@18ef59f1c9b3ecf0d81ab69981f8a01916cb5c4c # v1.1.4
+        with:
+          version: "2.12.0"
+          node-version: "auto"
+          run-install: false
+      - name: Update aube-lock.yaml if package.json drifted
+        id: sync
+        run: |
+          aube install --lockfile-only --fix-lockfile --ignore-scripts
+          if ! git diff --quiet aube-lock.yaml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add aube-lock.yaml
+            git commit -m "chore(deps): update aube-lock.yaml"
+            git push
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
   quality:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: [sync-lockfile]
+    if: ${{ !cancelled() && (needs.sync-lockfile.result == 'success' || needs.sync-lockfile.result == 'skipped') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.sync-lockfile.outputs.sha }}
       - uses: jdx/aube-action@18ef59f1c9b3ecf0d81ab69981f8a01916cb5c4c # v1.1.4
         with:
           version: "2.12.0"
