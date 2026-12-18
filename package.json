@@ -27,10 +27,10 @@
     "@effect/vitest": "4.2.1",
     "@types/node": "24.19.5",
     "typescript": "7.0.2",
-    "vite-plus": "1.11.0"
+    "vite-plus": "1.11.1"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
   },
   "engines": {
     "node": ">=24.11.1"
